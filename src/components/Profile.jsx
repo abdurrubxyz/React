@@ -1,5 +1,5 @@
 import React from "react";
-import { useContext } from "react"g5;
+import { useContext } from "react";
 import userContext from "../userContext";
 
 const Profile = () => {

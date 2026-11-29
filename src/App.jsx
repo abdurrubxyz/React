@@ -3,6 +3,7 @@ import "./App.css";
 import Feedback from "./components/Feedback";
 import Profile from "./components/Profile";
 import userContext from "./userContext";
+import Hello from "./components/Hello";
 
 const App = () => {
   const [feedback, setFeedback] = useState([
@@ -20,6 +21,8 @@ const App = () => {
     },
   ]);
 
+  const [helloMsg, setHelloMsg] = useState(["hello", "hi", "what up!",]);
+
   const deleteFeedback = (id) => {
     setFeedback(feedback.filter((item) => item.id !== id));
   };
@@ -31,6 +34,8 @@ const App = () => {
       <userContext.Provider value="abdurrub">
         <Profile />
       </userContext.Provider>
+
+      <Hello helloMsgProp={helloMsg} />
     </>
   );
 };
