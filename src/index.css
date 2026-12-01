@@ -17,3 +17,8 @@
   display: flex;
   gap: 15px;
 }
+
+.container-fluid {
+  max-width: 1300px;
+  margin: 0 auto;
+}

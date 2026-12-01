@@ -5,7 +5,7 @@ import { MdDelete } from "react-icons/md";
 const Feedbackitem = ({ text, deleteitem }) => {
   return (
     <>
-      <div className="container mt-5 card">
+      <div className="card mt-5">
         <div className="card-wrapper">
           <h1>{text.text}</h1>
           <div>

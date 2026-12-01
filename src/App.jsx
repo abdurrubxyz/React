@@ -1,9 +1,11 @@
 import { useState } from "react";
 import "./App.css";
+import "./index.css";
 import Feedback from "./components/Feedback";
 import Profile from "./components/Profile";
 import userContext from "./userContext";
 import Hello from "./components/Hello";
+import FeedbackForm from "./components/FeedbackForm";
 
 const App = () => {
   const [feedback, setFeedback] = useState([
@@ -21,21 +23,28 @@ const App = () => {
     },
   ]);
 
-  const [helloMsg, setHelloMsg] = useState(["hello", "hi", "what up!",]);
+  const [helloMsg, setHelloMsg] = useState(["hello", "hi", "what up!"]);
 
   const deleteFeedback = (id) => {
     setFeedback(feedback.filter((item) => item.id !== id));
   };
 
+  const addFeedback = (newFeedback) => {
+    setFeedback([...feedback, newFeedback]);
+  };
+
   return (
     <>
-      <Feedback feedback={feedback} deleteitem={deleteFeedback} />
+      <div className="container-fluid mt-5">
+        <FeedbackForm handelAdd={addFeedback} />
+        <Feedback feedback={feedback} deleteitem={deleteFeedback} />
 
-      <userContext.Provider value="abdurrub">
+        {/* <userContext.Provider value="abdurrub">
         <Profile />
-      </userContext.Provider>
+      </userContext.Provider> */}
 
-      <Hello helloMsgProp={helloMsg} />
+        {/* <Hello helloMsgProp={helloMsg} /> */}
+      </div>
     </>
   );
 };
