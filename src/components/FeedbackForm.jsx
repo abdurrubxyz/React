@@ -1,7 +1,11 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import { v4 as uuidv4 } from 'uuid';
+import FeedbackContext from "../context/FeedbackContext";
 
-const FeedbackForm = ({handelAdd}) => {
+const FeedbackForm = () => {
+
+  const {addFeedback} = useContext(FeedbackContext)
+
   const [text, settext] = useState("");
   const [message, setMessage] = useState(true)
 
@@ -29,7 +33,9 @@ const FeedbackForm = ({handelAdd}) => {
     text:text
   }
 
-  handelAdd(newFeedback)
+  addFeedback(newFeedback)
+
+  settext("")
  }
 
   return (

@@ -1,8 +1,11 @@
 import React from "react";
 import { FaEdit } from "react-icons/fa";
 import { MdDelete } from "react-icons/md";
+import FeedbackContext from "../context/FeedbackContext.jsx";
+import { useContext } from "react";
 
-const Feedbackitem = ({ text, deleteitem }) => {
+const Feedbackitem = ({ text }) => {
+  const {deleteFeedback} = useContext(FeedbackContext);
   return (
     <>
       <div className="card mt-5">
@@ -13,7 +16,7 @@ const Feedbackitem = ({ text, deleteitem }) => {
               <FaEdit onClick={() => deleteitem(text.id)} />
             </div>
             <div>
-              <MdDelete onClick={() => deleteitem(text.id)} />
+              <MdDelete onClick={() => deleteFeedback(text.id)} />
             </div>
           </div>
         </div>
