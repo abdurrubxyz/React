@@ -18,6 +18,11 @@ export const FeedbackProvider = ({ children }) => {
     },
   ]);
 
+  const [feedbackEdit, setFeedbackEdit] = useState({
+    item:{},
+    edit:false
+  })
+
   const deleteFeedback = (id) => {
     // console.log(id)
     setFeedback(feedback.filter((item) => item.id !== id));
@@ -27,8 +32,12 @@ export const FeedbackProvider = ({ children }) => {
     setFeedback([...feedback, newFeedback]);
   };
 
+  const editFeedback = (item) => {
+    console.log(item);
+  }
+
   return (
-    <FeedbackContext.Provider value={{ feedback, deleteFeedback, addFeedback }}>
+    <FeedbackContext.Provider value={{ feedback, deleteFeedback, addFeedback, editFeedback }}>
       {children}
     </FeedbackContext.Provider>
   );

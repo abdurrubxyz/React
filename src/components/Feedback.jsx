@@ -5,7 +5,7 @@ import { useContext } from "react";
 const Feedback = () => {
   const {feedback} = useContext(FeedbackContext);
 
-  console.log(feedback);
+  // console.log(feedback);
 
   return (
     <div>
