@@ -6,16 +6,16 @@ import FeedbackForm from "./components/FeedbackForm";
 
 const App = () => {
 
-  const [count, setCount] = useState(1)
+  // const [count, setCount] = useState(1)
 
-  useEffect(()=>{
-    console.log("hello")
-  },[count])
+  // useEffect(()=>{
+  //   console.log("hello")
+  // },[count])
 
   return (
     <>
       <div className="container-fluid mt-5">
-        <button onClick={()=> setCount(count + 1)}>Click</button>
+        {/* <button onClick={()=> setCount(count + 1)}>Click</button> */}
         <FeedbackForm />
         <Feedback />
       </div>

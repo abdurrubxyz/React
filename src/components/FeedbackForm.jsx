@@ -1,42 +1,52 @@
-import React, { useContext, useState } from "react";
-import { v4 as uuidv4 } from 'uuid';
+import React, { useContext, useEffect, useState } from "react";
+import { v4 as uuidv4 } from "uuid";
 import FeedbackContext from "../context/FeedbackContext";
 
 const FeedbackForm = () => {
-
-  const {addFeedback} = useContext(FeedbackContext)
+  const { addFeedback, updatedFeedback, feedbackEdit } =
+    useContext(FeedbackContext);
 
   const [text, settext] = useState("");
-  const [message, setMessage] = useState(true)
+  const [message, setMessage] = useState(true);
 
   const handelFunForTextChange = (e) => {
     const trimtext = e.target.value.trimStart();
 
-    let textError = ""
-    if(trimtext.length < 10){
-        textError = "Your character must be atleast 10"
-        setMessage(textError)
-    }
-    else {
-        setMessage("")
-        setMessage(false)
+    let textError = "";
+    if (trimtext.length < 10) {
+      textError = "Your character must be atleast 10";
+      setMessage(textError);
+    } else {
+      setMessage("");
+      setMessage(false);
     }
 
     settext(trimtext);
   };
 
- const handleSubit = (e) => {
-  e.preventDefault()
+  const handleSubit = (e) => {
+    e.preventDefault();
 
-  const newFeedback = {
-    id:uuidv4(),
-    text:text
-  }
+    const newFeedback = {
+      // id: uuidv4(),
+      text: text,
+    };
 
-  addFeedback(newFeedback)
+    if (feedbackEdit.edit === true) {
+      updatedFeedback(feedbackEdit.item.id, newFeedback)
+    } else {
+      addFeedback({id: uuidv4(), ...newFeedback});
+    }
+    settext("");
+    setMessage(true)
+  };
 
-  settext("")
- }
+  useEffect(()=>{
+    if(feedbackEdit.edit === true) {
+      setMessage(false)
+      settext(feedbackEdit.item.text)
+    }
+  },[feedbackEdit])
 
   return (
     <div className="card">
@@ -54,7 +64,7 @@ const FeedbackForm = () => {
           <button disabled={message}>Send</button>
         </div>
 
-        <h1 className='message'>{message}</h1>
+        <h1 className="message">{message}</h1>
       </form>
     </div>
   );
