@@ -1,0 +1,30 @@
+{
+  "posts": [
+    {
+      "title": "city",
+      "content": "trichy",
+      "id": "b56d4c1Kvqk"
+    },
+    {
+      "title": "state",
+      "content": "tamil nadu",
+      "id": "xQkJCPqPV3s"
+    },
+    {
+      "title": "name",
+      "content": "abdurrub",
+      "id": "fvAFpbgzTeA"
+    },
+    {
+      "title": "country",
+      "content": "india",
+      "id": "B1nX796Sc7A"
+    },
+    {
+      "title": "this is post 2 updated ",
+      "content": "this is post 2 content updated ",
+      "id": "cuFFHZLsJeI"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
